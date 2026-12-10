@@ -1,0 +1,115 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Jacobian criteria for uniform bounds on polynomial congruences},pdfauthor={Iliya Ravesh}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Jac}{Jac}
+\title{Jacobian criteria for uniform bounds on polynomial congruences}
+\author{Iliya Ravesh}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give necessary and sufficient conditions for uniform bounds on the number of unit solutions of the polynomial congruences in MathOverflow question 293816. At a fixed prime and target, boundedness in the exponent is equivalent to the absence of singular \(p\)-adic unit solutions. For a fixed integral target, boundedness over all primes and exponents is equivalent to the absence of singular points of the geometric torus fiber. A bound valid for every prime, exponent, and target exists exactly when the Jacobian determinant is a nonzero monomial. We also determine the eventual local count when all local solutions are nonsingular.
+\end{abstract}
+
+\section{Setup and result}
+
+Let \(n\ge1\) and let \(G_1,\ldots,G_n\in\mathbb Z[x_1,\ldots,x_n]\). On unit tuples the system
+\[
+ G_j(x)\equiv u_jx_j^{-1}\pmod{p^k},\qquad 1\le j\le n,
+\]
+from MathOverflow question 293816 \cite{mo} is equivalent to \(F(x)\equiv u\pmod{p^k}\), where \(F_j(x)=x_jG_j(x)\). Our results hold for any polynomial map \(F\) with integer coefficients. Write \(J(x)=\Jac F(x)\) for its Jacobian matrix and \(\Delta(x)=\det J(x)\). For a prime \(p\), a positive integer \(k\), and \(u\in\mathbb Z_p^n\), set
+\[
+ N_{p,u}(k)=\#\bigl\{x\in((\mathbb Z/p^k\mathbb Z)^\times)^n:
+                   F(x)\equiv u\pmod{p^k}\bigr\}.
+\]
+A solution is called singular if \(\Delta\) vanishes there.
+
+\begin{theorem}\label{thm:criteria}
+The following criteria hold.
+\begin{enumerate}
+\item For fixed \(p,u\), the sequence \(N_{p,u}(k)\) is bounded if and only if \(F(x)=u\) has no singular point in \((\mathbb Z_p^\times)^n\).
+\item For fixed \(u\in\mathbb Z^n\), the numbers \(N_{p,u}(k)\) are bounded uniformly in \(p,k\) if and only if \(F(x)=u\) has no singular point in \((\overline{\mathbb Q}^{\times})^n\).
+\item A bound for \(N_{p,u}(k)\) depending only on \(F\), valid for all \(p,k,u\), exists if and only if \(\Delta=c x_1^{a_1}\cdots x_n^{a_n}\) for some \(c\in\mathbb Z\setminus\{0\}\) and nonnegative integers \(a_i\).
+\end{enumerate}
+\end{theorem}
+
+\section{The local argument}
+
+Write \(v_p(h)=\min_i v_p(h_i)\) for a vector, with \(v_p(0)=+\infty\). Taylor expansion with integral coefficients gives
+\[
+ F(x+h)-F(x)=J(x)h+R_x(h),\qquad
+ v_p(R_x(h))\ge 2v_p(h)
+\]
+for \(x,h\in\mathbb Z_p^n\).
+
+\begin{lemma}\label{lem:taylor}
+Suppose \(\Delta(x)\ne0\), set \(s=v_p(\Delta(x))\), and assume \(v_p(h)>s\) and \(F(x+h)\equiv F(x)\pmod{p^k}\). Then \(v_p(h)\ge k-s\).
+\end{lemma}
+\begin{proof}
+The case \(h=0\) is immediate. If \(t=v_p(h)>s\) is finite, multiplication by the adjugate of \(J(x)\) gives
+\[
+ v_p(\Delta(x)h)\ge \min(k,2t).
+\]
+The left side equals \(s+t<2t\), so \(s+t\ge k\).
+\end{proof}
+
+Suppose \(F(a)=u\) and \(\Delta(a)=0\) for a unit tuple \(a\). Choose a nonzero vector in the kernel of \(J(a)\) over \(\mathbb Q_p\) and scale it to a vector \(v\in\mathbb Z_p^n\) with a unit coordinate. For \(t=\lceil k/2\rceil\), Taylor expansion shows that \(a+p^t z v\) solves the congruence for each \(z\in\mathbb Z_p\). These are unit tuples, and a unit coordinate of \(v\) ensures that distinct residues of \(z\) modulo \(p^{k-t}\) give distinct solutions modulo \(p^k\). In particular,
+\[
+ N_{p,u}(k)\ge p^{\lfloor k/2\rfloor}.
+\]
+
+Conversely, suppose all exact unit solutions are nonsingular. By Lemma~\ref{lem:taylor}, a solution \(a\) with \(s_a=v_p(\Delta(a))\) is isolated in its residue ball modulo \(p^{s_a+1}\). The exact solution set is closed in the compact space \((\mathbb Z_p^\times)^n\), so it is finite. Choose pairwise disjoint residue balls about these roots of a common precision \(L>\max_a s_a\) when the set is nonempty. For all sufficiently large \(k\), every approximate solution belongs to one of the balls. Otherwise a sequence outside their union with congruence precision tending to infinity has a subsequence converging to an exact root outside their union. If the exact solution set is empty, the same compactness argument gives \(N_{p,u}(k)=0\) for all sufficiently large \(k\).
+
+For large \(k\), an approximate solution \(a+h\) in the ball about \(a\) satisfies \(v_p(h)\ge k-s_a\) by Lemma~\ref{lem:taylor}. Taking \(k\ge2s_a\) makes its quadratic remainder vanish modulo \(p^k\). Conversely, any solution of \(J(a)h\equiv0\pmod{p^k}\) is divisible coordinatewise by \(p^{k-s_a}\), by the adjugate identity, and therefore gives a solution in the ball when \(k-s_a\ge L\) and \(k\ge2s_a\). Smith normal form over \(\mathbb Z_p\) gives exactly \(p^{s_a}\) solutions of this linear congruence modulo \(p^k\) for \(k\ge s_a\), since the exponents of the diagonal elementary divisors sum to \(s_a\). Thus the eventual count is
+\[
+ N_{p,u}(k)=
+ \sum_{\substack{a\in(\mathbb Z_p^\times)^n\\ F(a)=u}}p^{v_p(\Delta(a))}.
+\]
+This proves the first criterion.
+
+\section{Bounds uniform in the prime}
+
+Set \(D=\prod_{j=1}^n\max(1,\deg F_j)\), interpreting constant polynomials as contributing a factor of one. For a prime \(p\), a simple residue root modulo \(p\) has at most one lift to each higher precision. Indeed, if two lifts of the same root first differ modulo \(p^{t+1}\) for \(t\ge1\), reducing their Taylor difference modulo \(p^{t+1}\) contradicts invertibility of the Jacobian modulo \(p\). By the affine B\'ezout bound for isolated zeros, the number of simple residue roots is at most \(D\) \cite{fulton}.
+
+For fixed \(u\in\mathbb Z^n\), suppose its geometric torus fiber has no singular point. The Nullstellensatz, applied in the polynomial ring with an extra variable \(z\) enforcing \(z\prod_i x_i=1\), gives an identity
+\[
+ C=\sum_{j=1}^n A_j(x,z)(F_j(x)-u_j)+B(x,z)\Delta(x)
+        +H(x,z)\left(z\prod_i x_i-1\right)
+\]
+with integral polynomial coefficients and a nonzero integer \(C\). The certificate over \(\overline{\mathbb Q}\) descends to \(\mathbb Q\) by solving the finite linear system for its coefficients over \(\mathbb Q\), and clearing denominators gives the displayed identity. Let \(s=v_p(C)\). For an approximate unit solution \(x\) of precision \(k>s\), substitute \(z=(\prod_i x_i)^{-1}\). This gives \(v_p(\Delta(x))\le s\). At primes not dividing \(C\), all residue roots are simple and the bound \(D\) applies at every precision.
+
+At a prime dividing \(C\), partition the approximate roots into residue classes modulo \(p^{s+1}\) when \(k>s+1\). In any nonempty class select a representative \(x\). Applying Lemma~\ref{lem:taylor} to its difference from any other representative in the class shows agreement modulo \(p^{k-s}\). Each class contains at most \(p^{ns}\) solutions modulo \(p^k\), even if \(k-s\le s+1\). Hence \(p^{n(2s+1)}\) bounds the count at this prime for all \(k\), including \(k\le s+1\) by the trivial bound \(p^{nk}\). The exceptional primes are finite.
+
+If the geometric torus fiber has a singular point, choose a finite Galois number field containing its coordinates. There are primes splitting completely in this field by Chebotarev's theorem \cite{neukirch}. Exclude the finitely many primes at which a coordinate or its inverse is nonintegral. At any remaining completely split prime, an embedding into \(\mathbb Q_p\) gives a singular unit solution. The local lower bound applies. This proves the second criterion.
+
+For the third criterion, if \(\Delta=c x_1^{a_1}\cdots x_n^{a_n}\) with \(c\ne0\), then \(v_p(\Delta(x))=v_p(c)\) at every unit tuple. The preceding residue-class argument now applies with \(c\) in place of \(C\) and with an arbitrary target \(u\in\mathbb Z_p^n\). Conversely, if \(\Delta\) has a zero on the geometric torus, embed the coordinates in \(\mathbb Q_p\) as above and choose \(u=F(a)\). This gives unbounded counts at that prime. A nonzero polynomial with at least two terms has a zero on the geometric torus over \(\overline{\mathbb Q}\). To see this, substitute \(x_i=t^{b^{i-1}}\) for an integer base \(b\) greater than every individual exponent in the support. The powers of \(t\) are distinct. Factoring out the lowest power leaves a nonconstant polynomial with nonzero constant term and hence a nonzero root. The zero polynomial also vanishes on the torus. This finishes the proof of Theorem~\ref{thm:criteria}.
+
+\begin{corollary}
+Suppose a target \(u_p\in\mathbb Z_p^n\) is prescribed separately for each prime. Then the counts \(N_{p,u_p}(k)\) are uniformly bounded in \(p,k\) if and only if these three conditions hold:
+\begin{enumerate}
+\item Each exact unit fiber at its prescribed prime has no singular point.
+\item The counts \(N_{p,u_p}(1)\) are bounded uniformly in \(p\).
+\item For all sufficiently large \(p\), every unit solution modulo \(p^2\) has invertible Jacobian modulo \(p\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first two conditions follow from uniform boundedness and the local criterion. A solution \(x\) modulo \(p^2\) with singular Jacobian modulo \(p\) can be perturbed to \(x+ph\) for each \(h\) in the kernel of \(J(x)\) modulo \(p\). This gives at least \(p\) distinct solutions modulo \(p^2\). A uniform bound therefore excludes such a solution for all sufficiently large \(p\). For the converse, the first condition handles the finitely many small primes, and the second handles precision one. For large primes and \(k\ge2\), the third condition restricts reductions to simple roots. The bound \(D\) from B\'ezout and uniqueness of lifting apply.
+\end{proof}
+
+\section{Example and verification}
+
+For \(n=1\), take \(G_1(x)=x-2\) and \(u=-1\). The equation on units is \((x-1)^2\equiv0\pmod{p^k}\), with a single exact root and exactly \(p^{\lfloor k/2\rfloor}\) solutions at precision \(k\). This illustrates the role of the Jacobian even for a finite fiber.
+
+The accompanying Lean 4 file checks a matrix divisibility lemma for the adjugate and Taylor step in Lemma~\ref{lem:taylor}, and the prime-power divisibility equivalence for a square. Lean 4.33.1 reports propositional extensionality, classical choice, and quotient soundness for these declarations. The compactness, geometric, and arithmetic arguments for the full theorem are given above. OpenAI Codex developed the argument and the Lean lemmas and drafted this preprint.
+
+\begin{thebibliography}{9}
+\bibitem{mo} MathOverflow, \emph{Bound for the number of solutions to a system of congruence relations}, question 293816. \url{https://mathoverflow.net/questions/293816}
+\bibitem{fulton} W. Fulton, \emph{Intersection Theory}, 2nd ed., Springer, 1998.
+\bibitem{neukirch} J. Neukirch, \emph{Algebraic Number Theory}, Springer, 1999.
+\end{thebibliography}
+\end{document}
