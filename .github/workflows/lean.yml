@@ -1,0 +1,31 @@
+name: Check uniform congruence criteria
+on:
+  push:
+    branches: [uniform-fiber-criteria]
+    paths: [Uniform.lean, lakefile.toml, lean-toolchain, .github/workflows/lean.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+      - name: Load pinned Mathlib
+        run: |
+          lake update
+          lake exe cache get Mathlib.Tactic.Ring Mathlib.Data.Fintype.Pi Mathlib.Data.Fintype.Prod Mathlib.Data.Fintype.Pigeonhole Mathlib.Algebra.Prime.Lemmas Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Fintype.EquivFin
+      - name: Check both criteria
+        run: |
+          set -o pipefail
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true Uniform.lean | tee check.log
+          for name in uniform_iff prescribed_iff; do
+            grep -Fx "'Uniform293816.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" check.log
+          done
