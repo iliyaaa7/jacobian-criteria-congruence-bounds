@@ -93,3 +93,15 @@ lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=
 
 Both axiom reports list only propositional extensionality, classical choice
 and quotient soundness.
+
+## Standalone statement for review
+
+[Criteria.lean](Criteria.lean) defines the precise proposed target without
+assuming either result. [VerifyCriteria.lean](VerifyCriteria.lean) imports
+that file and proves both clauses together as `CongruenceCriteria.verified`.
+These files are for review pending assignment of a catalogue ID.
+
+```sh
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o Criteria.olean Criteria.lean
+lake env bash -c 'LEAN_PATH=".:$LEAN_PATH" lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true VerifyCriteria.lean'
+```
