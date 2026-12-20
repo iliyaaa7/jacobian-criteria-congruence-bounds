@@ -7,6 +7,7 @@ This preprint answers [MathOverflow 293816](https://mathoverflow.net/questions/2
 - [Preprint (PDF)](paper/MO293816.pdf)
 - [LaTeX source](Manuscript.tex)
 - [Lean source](MO293816.lean)
+- [Uniform bounds for all targets and for prescribed targets](Uniform.md) · [Complete Lean proofs of these two additional criteria](Uniform.lean)
 
 ## Reproduce the Lean checks
 
